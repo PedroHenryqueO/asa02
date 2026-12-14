@@ -7,7 +7,7 @@
     - name: Atualizar o Debian
       ansible.builtin.apt:
         update_cache: true
-        upgrade: 'yes'
+        # upgrade: 'yes'
 
     - name: Preparar o diretório da chave do Docker
       ansible.builtin.file:
