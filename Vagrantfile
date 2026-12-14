@@ -10,11 +10,7 @@ Vagrant.configure("2") do |config|
     vb.check_guest_additions = false
   end
 
-  config.vm.provision "file", source: "playbook_ansible.yml", destination: "/home/vagrant/playbook_ansible.yml"
-  config.vm.provision "file", source: "docker-compose.yml", destination: "/home/vagrant/docker-compose.yml"
-
-  config.vm.provision "ansible_local" do |ansible|
-    ansible.provisioning_path = "/home/vagrant"
+  config.vm.provision "ansible" do |ansible|
     ansible.playbook = "playbook_ansible.yml"
   end
 end
